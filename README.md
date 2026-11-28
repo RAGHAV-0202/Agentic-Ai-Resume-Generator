@@ -1,129 +1,113 @@
 # Agentic AI Resume Generator 🚀
 
-An advanced, AI-powered resume builder that treats your resume as a coding project. Features a real-time LaTeX preview, an intelligent AI copilot (powered by Groq), and a robust admin management system.
+> **Treat your resume like a software engineering project** — An agentic AI-powered resume builder featuring real-time LaTeX PDF compilation, a conversational Groq AI Copilot, drag-and-drop section ordering, and a full admin analytics portal.
 
-![Project Banner](https://placehold.co/1200x400?text=Agentic+AI+Resume+Generator)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=node.js)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=flat-square&logo=mongodb)
+![Redis](https://img.shields.io/badge/Redis-Caching-DC382D?style=flat-square&logo=redis)
+![LaTeX](https://img.shields.io/badge/PDF-pdflatex-008080?style=flat-square&logo=latex)
+![Groq](https://img.shields.io/badge/AI-Groq_Agent-F55036?style=flat-square)
+
+---
+
+## System Workflow
+
+```mermaid
+flowchart LR
+    U[User / Job Description] -->|Prompt & Sections| AI[Groq Agentic Copilot]
+    AI -->|Enhanced Bullets & JSON| UI[React 19 Split-Screen Editor]
+    UI -->|LaTeX Payload| API[Express + Redis Backend]
+    API -->|pdflatex Compile| PDF[Live PDF Preview]
+    API -->|Assets & Templates| CLD[(Cloudinary + MongoDB)]
+```
+
+---
 
 ## ✨ Key Features
 
-- **🤖 AI Copilot**: Intelligent chat agent (Groq) that helps you write content, optimize bullet points, and fix grammar in real-time.
-- **✨ AI Bullet Point Enhancer**: Automatically refine and strengthen your resume bullet points for maximum impact.
-- **↕️ Drag-and-Drop Reordering**: Easily rearrange resume sections and experiences with an intuitive drag-and-drop interface.
-- **🌙 Dark Mode**: Sleek dark mode for a comfortable editing experience.
-- **📄 Real-Time PDF Preview**: Instant feedback with live LaTeX compilation. See exactly how your resume looks as you edit.
-- **🛡️ Admin Dashboard**: comprehensive Admin Analytics dashboard to manage users, track requests, monitor token usage, and upload new LaTeX templates.
-- **🎨 Template System**: Dynamic template gallery with thumbnail previews. Admins can upload new templates (LaTeX + Image) directly.
-- **🔐 Secure Auth**: Role-based authentication (User & Admin) using JWT and secure cookies.
-- **☁️ Cloud Storage**: Cloudinary integration for storing resume assets and template thumbnails.
+- **🤖 Agentic AI Copilot**: Conversational Groq-powered agent that drafts, restructures, and tailors resume content to target roles in real time.
+- **✨ AI Bullet Point Enhancer**: Automatically rewrites weak experience bullets into quantifiable, ATS-friendly impact statements.
+- **📄 Real-Time LaTeX PDF Preview**: Compiles edits via `pdflatex` on the fly for pixel-perfect typesetting.
+- **↕️ Drag-and-Drop Reordering**: Reorder resume sections and experience blocks seamlessly with dark mode support.
+- **🎨 Dynamic Template Gallery**: Browse LaTeX templates with thumbnail previews; admins can upload custom `.tex` templates and assets.
+- **🛡️ Admin Analytics Dashboard**: Track user requests, monitor AI token usage, and manage templates with role-based JWT auth.
+
+---
 
 ## 🛠️ Tech Stack
 
-### Frontend
-- **Framework**: React 19 (Vite)
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **Animations/3D**: GSAP, Framer Motion, Three.js
-- **State**: React Hooks (useState, useEffect)
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19 (Vite), Tailwind CSS, GSAP, Framer Motion, Three.js, Lucide React |
+| **Backend** | Node.js, Express, MongoDB (Mongoose), Redis, Multer, Cloudinary |
+| **AI & PDF** | Groq SDK, `pdflatex` (TeX Live / MacTeX) |
+| **Security** | Role-based JWT (User & Admin), Bcrypt, Google OAuth, HTTP-only cookies |
 
-### Backend
-- **Runtime**: Node.js & Express
-- **Database**: MongoDB (Mongoose)
-- **Caching**: Redis
-- **AI Engine**: Groq SDK
-- **File Uploads**: Multer & Cloudinary
-- **PDF Generation**: `pdflatex` (System Requirement)
-- **Security**: JWT, Bcrypt, CORS
+---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-
-1.  **Node.js** (v18+)
-2.  **MongoDB** (Local or Atlas)
-3.  **TeX Live / MacTeX**: Required for `pdflatex` command.
-    -   *Mac*: `brew install --cask mactex-no-gui`
-    -   *Linux*: `sudo apt-get install texlive-latex-base texlive-fonts-recommended texlive-latex-extra`
-4.  **Groq API Key**: For AI features.
-5.  **Cloudinary Account**: For image uploads.
+- **Node.js** (v18+)
+- **MongoDB** (Local or Atlas) & **Redis**
+- **TeX Live / MacTeX** (for `pdflatex`):
+  - *macOS:* `brew install --cask mactex-no-gui`
+  - *Linux:* `sudo apt-get install texlive-latex-base texlive-fonts-recommended texlive-latex-extra`
+- **Groq API Key** & **Cloudinary Account**
 
 ### Installation
 
-1.  **Clone the Repo**
-    ```bash
-    git clone https://github.com/yourusername/agentic-ai-resume-generator.git
-    cd agentic-ai-resume-generator
-    ```
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/RAGHAV-0202/Agentic-Ai-Resume-Generator.git
+   cd Agentic-Ai-Resume-Generator
+   ```
 
-2.  **Backend Setup**
-    ```bash
-    cd Backend
-    npm install
-    ```
-    Create a `.env` file in `Backend`:
-    ```env
-    PORT=8000
-    MONGODB_URI=mongodb://localhost:27017/ai-resume
-    
-    # Security
-    ACCESS_TOKEN_SECRET=your_secret
-    ACCESS_TOKEN_EXPIRY=1d
-    REFRESH_TOKEN_SECRET=your_refresh_secret
-    REFRESH_TOKEN_EXPIRY=10d
-    ADMIN_ACCESS_TOKEN_SECRET=admin_secret
-    ADMIN_ACCESS_TOKEN_EXPIRY=1d
+2. **Backend Setup**
+   ```bash
+   cd Backend
+   npm install
+   ```
+   Create `Backend/.env`:
+   ```env
+   PORT=8000
+   MONGODB_URI=mongodb://localhost:27017/ai-resume
+   ACCESS_TOKEN_SECRET=your_secret
+   ACCESS_TOKEN_EXPIRY=1d
+   REFRESH_TOKEN_SECRET=your_refresh_secret
+   REFRESH_TOKEN_EXPIRY=10d
+   ADMIN_ACCESS_TOKEN_SECRET=admin_secret
+   ADMIN_ACCESS_TOKEN_EXPIRY=1d
+   GROQ_API_KEY=gsk_...
+   CLOUDINARY_CLOUD_NAME=...
+   CLOUDINARY_API_KEY=...
+   CLOUDINARY_API_SECRET=...
+   CORS_ORIGIN=http://localhost:5173
+   GOOGLE_CLIENT_ID=your_google_oauth_client_id
+   ```
+   Start backend:
+   ```bash
+   npm run dev
+   ```
 
-    # AI
-    GROQ_API_KEY=gsk_...
+3. **Frontend Setup**
+   ```bash
+   cd ../ai-resume-frontend
+   npm install
+   ```
+   Create `ai-resume-frontend/.env`:
+   ```env
+   VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
+   ```
+   Start frontend:
+   ```bash
+   npm run dev
+   ```
 
-    # Cloudinary
-    CLOUDINARY_CLOUD_NAME=...
-    CLOUDINARY_API_KEY=...
-    CLOUDINARY_API_SECRET=...
+---
 
-    # Client
-    CORS_ORIGIN=http://localhost:5173
+## 🖥️ Portals
 
-    # Google Auth
-    GOOGLE_CLIENT_ID=your_google_oauth_client_id.apps.googleusercontent.com
-    ```
-
-    Start the server:
-    ```bash
-    npm run dev
-    ```
-
-3.  **Frontend Setup**
-    ```bash
-    cd ../ai-resume-frontend
-    npm install
-    ```
-    Create a `.env` file in `ai-resume-frontend`:
-    ```env
-    VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id.apps.googleusercontent.com
-    ```
-
-    Start the vite server:
-    ```bash
-    npm run dev
-    ```
-
-## 🖥️ Usage
-
-### User Portal
-- Navigate to `http://localhost:5173`
-- Register/Login
-- Go to Dashboard -> Create Resume
-- Chat with the AI to build your content
-- Preview PDF in real-time
-
-### Admin Portal
-- Navigate to `http://localhost:5173/admin/login`
-- Login with admin credentials (ensure you have an admin user in DB)
-- **Dashboard**: View all registered users.
-- **Templates**: Upload new LaTeX templates with thumbnails.
-
-## 🤝 Contributing
-Contributions are welcome! Please open an issue or submit a pull request.
-
-## 📄 License
-MIT
+- **User Portal:** `http://localhost:5173` — Create resumes, chat with AI Copilot, export LaTeX PDFs.
+- **Admin Portal:** `http://localhost:5173/admin/login` — Monitor token usage, manage users, and upload new LaTeX templates.
